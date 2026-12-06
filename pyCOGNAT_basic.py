@@ -660,6 +660,9 @@ def get_real_coordinates_and_sequence(begin, end, was_reversed, nucl_data_list):
                 curr_begin_in_seq = L - begin_in_seq + 1
                 curr_end_in_seq = L - end_in_seq + 1
                 curr_begin_in_seq, curr_end_in_seq = curr_end_in_seq, curr_begin_in_seq
+            else:
+                curr_begin_in_seq = begin_in_seq
+                curr_end_in_seq = end_in_seq
             if (curr_begin_in_seq >= nucl_begin) and (curr_end_in_seq <= nucl_end):
                 sequence = nucl_data.sequence[curr_begin_in_seq - nucl_begin : curr_end_in_seq + 1 - nucl_begin]
                 record_id = nucl_data.gi
